@@ -10,6 +10,7 @@
     },
     "Enum": {
         "Difficulty": {
+            "Beginner": "Beginner",
             "Easy": "Facile",
             "Hard": "Difficile",
             "Expert": "Esperto",
@@ -63,7 +64,8 @@
             "UnpitchedOnly": "Solo Non Intonate",
             "NoDynamics": "Nessuna Dinamica",
             "NoVocalPercussion": "Nessuna Percussione",
-            "RangeCompress": "Senza cambi di posizione"
+            "RangeCompress": "Senza cambi di posizione",
+            "OpensToGreens": "Opens To Greens"
         },
         "SortAttribute": {
             "Album": "Album",
@@ -72,9 +74,10 @@
             "Charter": "Creatore",
             "Genre": "Genere",
             "Name": "Brano",
-            "Playlist": "Playlist",
+            "Folder": "Folder",
             "SongLength": "Durata",
             "Source": "Sorgente",
+            "Subgenre": "Subgenre",
             "Stars": "Stelle",
             "Unspecified": "Nessuna",
             "Year": "Anno",
@@ -101,13 +104,19 @@
             "Vocals": "Voce",
             "Harmony": "Armonia",
             "Band": "Band",
-            "Playcount": "Partite giocate"
+            "Playcount": "Partite giocate",
+            "Random": "Random"
         },
         "StarPowerActivationType": {
             "Freestyle": "Stile Libero",
             "RightmostLane": "Corsia più a destra",
             "RightmostNote": "Nota più a destra",
             "AllNotes": "Tutte le note"
+        },
+        "OpenLaneDisplayType": {
+            "Never": "Never",
+            "Always": "Always",
+            "IfChartContainsOpens": "If chart contains open notes"
         }
     },
     "Menu": {
@@ -122,6 +131,7 @@
             "Close": "Chiudi",
             "Confirm": "Conferma",
             "Continue": "Continua",
+            "Toggle": "Toggle",
             "On": "Abilita",
             "Off": "Disabilita",
             "Start": "Inizio",
@@ -198,7 +208,10 @@
             }
         },
         "Toast": {
+            "AutoCalibrationScore": "Score saving disabled: Automatic calibration active.",
+            "NoFailScore": "Score saving disabled: No fail toggle had to reset fail meter.",
             "ProfileCreated": "Profile created for new device: {0}\nTime to do some YARGin!",
+            "TooManyPauses": "Score saving disabled: Too many pauses.",
             "UnsupportedDevice": "Automatic profile creation is not supported for {0}!"
         },
         "Dialog": {
@@ -265,7 +278,7 @@
             "PlayWithReplay": "Riproduci Con Replay"
         },
         "Main": {
-            "MessageOfTheDay": "<align=center><size=32><b>Welcome to v0.14!</b></size></align>\n\nv0.14 is a major update that adds 5 Lane Keys, a new MIDI Drums profile type, easier instrument setup, support for 3D venue events, performance improvements when using multiple highways, many visual improvements, and more.\n\n<b>If you have any feedback or find any bugs, please let us know on Discord or GitHub.</b>\n\nHappy YARGin'!",
+            "MessageOfTheDay": "<align=center><size=32><b>Welcome to the v0.15 nightlies!</b></size></align>\n\nv0.15 now has support for tremolo/trill lanes, customizable track backgrounds (including transparency), custom vocal characters for venues, advanced player performance tracking, repositionable highways, adds new in game calibration tools, and more! Oh, and the new and improved music library is finally here, including advanced song filters so even the largest library can't keep you from finding what you're looking for! :D\n\n<b>If you have any feedback or find any bugs, please let us know on Discord or GitHub.</b>\n\nHappy YARGin'!",
             "Options": {
                 "Quickplay": "Partita Veloce",
                 "Practice": "Pratica",
@@ -288,34 +301,47 @@
             },
             "PlayableSongs": "BRANI GIOCABILI",
             "RandomSong": "BRANO CASUALE",
-            "Playlists": "PLAYLIST",
+            "Playlists": "PLAYLIST MANAGER",
             "Favorites": "Preferiti",
             "YourPlaylists": "LA TUA PLAYLIST",
             "Popup": {
                 "Header": {
                     "SortBy": "Ordina Per...",
-                    "GoTo": "Vai A..."
+                    "GoTo": "Vai A...",
+                    "SelectPlaylists": "Select Playlists"
                 },
                 "Item": {
                     "RandomSong": "Brano Casuale",
                     "BackToTop": "Torna All'Inizio",
+                    "ScanSongs": "Scan Songs",
                     "SortBy": "Ordina Per: {0}",
                     "GoToSection": "Vai Alla Sezione...",
                     "AddToFavorites": "Aggiungi Ai Preferiti",
                     "RemoveFromFavorites": "Rimuovi Dai Preferiti",
                     "AddToPlaylist": "Aggiungi alla Playlist...",
                     "RemoveFromPlaylist": "Rimuovi dalla Playlist",
+                    "RemoveFromSetlist": "Remove From Setlist",
                     "CreateNewPlaylist": "Crea nuovo...",
-                    "RemovePlaylist": "Rimuovi playlist",
+                    "RenamePlaylist": "Rename Playlist",
+                    "DeletePlaylist": "Delete Playlist",
+                    "DeleteSetlist": "Delete Setlist",
                     "ViewSongFolder": "Visualizza La Cartella Del Brano",
-                    "CopySongChecksum": "Copia Il Checksum Del Brano"
+                    "CopySongChecksum": "Copia Il Checksum Del Brano",
+                    "CollapseAll": "Collapse All",
+                    "ExpandAll": "Expand All"
                 }
             },
             "Back": "INDIETRO",
             "NoPlayersConnected": "Nessun giocatore connesso! Vai al menù dei profili per connettere un giocatore",
             "Play": "Suona Brano",
+            "PlayHoldAddToSet": "<align=left>Play Song<br><size=67%>(Hold) Add To Setlist</size></align>",
+            "AddHoldStartSet": "<align=left>Add to Setlist<br><size=67%>(Hold) Start The Set</size></align>",
+            "ExpandHeaderHoldAddToSet": "<align=left>Expand Header</align>",
+            "CollapseHeaderHoldAddToSet": "<align=left>Collapse Header</align>",
+            "ExpandHeaderHoldStartSet": "<align=left>Expand Header<br><size=67%>(Hold) Start The Set</size></align>",
+            "CollapseHeaderHoldStartSet": "<align=left>Collapse Header<br><size=67%>(Hold) Start The Set</size></align>",
             "Search": "Cerca",
-            "SkipSection": "<align=left><size=80%>Naviga<br>Sezioni</size></align>",
+            "SkipSection": "<align=left>Navigate Sections</align>",
             "MoveInPlaylist": "Muovi Brano",
             "CurrentSetlist": "Scaletta Corrente",
             "AddToSet": "Aggiungi Alla Scaletta",
@@ -323,12 +349,13 @@
             "PlaylistAddedToSet": "Aggiunte {0:N0} canzoni dalla playlist alla scaletta",
             "StartSet": "Avvia Il Set",
             "PlayShow": "Riproduci Uno Show",
+            "Filters": "Filters",
             "NoSongsInPlaylist": "Nessun Brano In Playlist",
             "CannotAddToSelf": "No, non creerò un ouroboros per te. Bel tentativo, Jaden.",
             "AddToShow": "Aggiungi Allo Show",
             "AddedToShow": "Aggiunto Allo Show",
             "StartShow": "Avvia Lo Show",
-            "MoreOptions": "Più opzioni",
+            "MoreOptions": "<align=left><size=80%>More Options<br>(Hold) Navigate Sections</size></align>",
             "PlayAShow": {
                 "LongSong": "Un Brano Lungo",
                 "RandomSong": "Brano Casuale",
@@ -343,6 +370,97 @@
                 "StartsWithLetter": "Un Canzone Da Iniziare Con La Lettera \"{0}\"",
                 "StartsWithNumber": "Un Canzone Che Inizia Con Un Numero",
                 "StartsWithOther": "Un Canzone Che Inizia Con Qualcosa Non Alfanumerico"
+            },
+            "Genre": {
+                "Alternative": "Alternative",
+                "AmbientDrone": "Ambient/Drone",
+                "Ballad": "Ballad",
+                "Blues": "Blues",
+                "ChildrensMusic": "Children's Music",
+                "Chiptune": "Chiptune",
+                "ClassicRock": "Classic Rock",
+                "Classical": "Classical",
+                "Country": "Country",
+                "Dance": "Dance",
+                "DeathBlackMetal": "Death/Black Metal",
+                "Disco": "Disco",
+                "Djent": "Djent",
+                "DnbBreakbeatJungle": "DnB/Breakbeat/Jungle",
+                "DoomMetal": "Doom Metal",
+                "Dubstep": "Dubstep",
+                "Electronic": "Electronic",
+                "ElectronicRock": "Electronic Rock",
+                "Emo": "Emo",
+                "Folk": "Folk",
+                "Fusion": "Fusion",
+                "Glam": "Glam",
+                "Glitch": "Glitch",
+                "Grindcore": "Grindcore",
+                "GrooveMetal": "Groove Metal",
+                "Grunge": "Grunge",
+                "HardcoreEDM": "Hardcore EDM",
+                "HardRock": "Hard Rock",
+                "HeavyMetal": "Heavy Metal",
+                "HipHopRap": "Hip-Hop/Rap",
+                "Holiday": "Holiday",
+                "House": "House",
+                "IDM": "IDM",
+                "IndieRock": "Indie Rock",
+                "Industrial": "Industrial",
+                "Inspirational": "Inspirational",
+                "JPop": "J-Pop",
+                "JRock": "J-Rock",
+                "Jazz": "Jazz",
+                "KPop": "K-Pop",
+                "Latin": "Latin",
+                "Mashup": "Mashup",
+                "MathRock": "Math Rock",
+                "MelodicPowerMetal": "Melodic/Power Metal",
+                "Metalcore": "Metalcore",
+                "Noise": "Noise",
+                "NewWave": "New Wave",
+                "Novelty": "Novelty",
+                "NuMetal": "Nu-Metal",
+                "Orchestral": "Orchestral",
+                "Pop": "Pop",
+                "PopPunk": "Pop-Punk",
+                "PopRock": "Pop-Rock",
+                "PostHardcore": "Post-Hardcore",
+                "Progressive": "Progressive",
+                "Psychedelic": "Psychedelic",
+                "Punk": "Punk",
+                "RnbSoulFunk": "R&B/Soul/Funk",
+                "Reggae": "Reggae",
+                "Rock": "Rock",
+                "RockAndRoll": "Rock & Roll",
+                "Ska": "Ska",
+                "Soundtrack": "Soundtrack",
+                "SouthernRock": "Southern Rock",
+                "SurfRock": "Surf Rock",
+                "SynthpopElectropop": "Synthpop/Electropop",
+                "Techno": "Techno",
+                "ThrashSpeedMetal": "Thrash/Speed Metal",
+                "Traditional": "Traditional",
+                "Trance": "Trance",
+                "Trap": "Trap",
+                "World": "World",
+                "Other": "Other",
+                "UnknownGenre": "Unknown Genre",
+                "Broad": {
+                    "Alternative": "Alternative",
+                    "CountryFolk": "Country/Folk",
+                    "ClassicalTraditional": "Classical/Traditional",
+                    "DanceElectronic": "Dance/Electronic",
+                    "HipHop": "Hip-Hop",
+                    "JazzBlues": "Jazz/Blues",
+                    "Metal": "Metal",
+                    "Pop": "Pop",
+                    "PunkSceneCore": "Punk/Scene/Core",
+                    "RnbSoulFunk": "R&B/Soul/Funk",
+                    "Rock": "Rock",
+                    "World": "World",
+                    "Other": "Other"
+                }
             }
         },
         "ProfileInfo": {
@@ -363,11 +481,15 @@
             "Players": "Giocatori"
         },
         "ScoreScreen": {
-            "BandScoreNotSaved": "(Punteggio non salvato)",
+            "BandScoreNotSaved": "Score not saved",
             "RestartSong": "Riavvia Canzone",
+            "ShowAdvanced": "Show Advanced",
+            "HideAdvanced": "Hide Advanced",
             "EndSetlistEarly": "Termina Scaletta"
         },
         "Settings": {
+            "ShowAdvanced": "Show Advanced",
+            "HideAdvanced": "Hide Advanced",
             "NoFolder": "<i>Nessuna Cartella</i>",
             "SearchHeader": {
                 "AllCategories": "Tutte Le Categorie",
@@ -376,6 +498,52 @@
             "SongCount": "{0:N0} <alpha=#60>Brani",
             "ScanNeeded": "<alpha=#60>Scansione Necessaria",
             "DMXInfo": "Cambio di cue DMX e valori dei canali di post-processing:\n\n<b>Cambio Cue:</b>\n\n0 - Nessun Cue\n10 - Menu\n20 - Punteggio\n30 - Intro\n40 - Strofa\n50 - Coro\n60 - Cool (loop)\n70 - Warm (loop)\n80 - Cool (manual)\n90 - Warm (manual)\n100 - Dischord\n110 - Stomp\n120 - Default\n130 - Armonia\n140 - Frenzy\n150 - Silhouettes\n160 - Silhouettes Spotlight\n170 - Searchlights\n180 - Sweep\n190 - Blackout (veloce)\n200 - Blackout (lento)\n210 - Blackout (spotlight)\n220 - Flare (lento)\n230 - Flare (veloce)\n240 - Gran Finale Rock\n\nPer lo stato di Strobe e Fog, ascolta i loro rispettivi canali.\n\n<b>Post-Processing:</b>\n\n0 - Default\n\nEffetti Base\n4 - Bloom\n14 - Bright\n24 - Contrast\n34 - Mirror\n44 - PhotoNegative\n54 - Posterize\n\n\nFiltri Effetti/Filtri\n64 - Bianco e Nero\n74 - Seppia\n84 - Argentato\n94 - Bianco e Nero Scattoso\n104 - Rosso Negativo e Nero\n114 - Bianco e Nero Polarizzato\n124 - Blu e Rosso Polarizzato\n134 - Rosso Desaturato\n144 - Blu Desaturato\n154 - Contrasto Rosso\n164 - Contrasto Verde\n174 - Contrasto Blu\n\nEffetto Pellicola\n184 - Pellicola Granulosa\n194 - Aberrazione Cromatica Granulosa\n\nEffetto CRT\n204 - CRT\n214 - CRT Bianco e Nero\n224 - CRT Blu\n234 - CRT Sicurezza\n\nTracce\n244 - Tracce\n252 - Tracce Lunghe\n253 - Tracce Desaturate\n254 - Tracce Intermittenti\n255 - Tracce Spaziali\n\nSee YARG docs for more information: https://docs.yarg.in/en/DMX"
+        },
+        "Filters": {
+            "OptionsHeader": "Options",
+            "FiltersHeader": "Filters",
+            "ShowAnyOfHeader": "Show Any Of",
+            "SortedBy": "Sorted By",
+            "ShowRecommendations": "Show Recommendations",
+            "ResetAllFilters": "(Hold) Reset All Filters",
+            "SelectAll": "Select All",
+            "DeselectAll": "Deselect All",
+            "None": "None",
+            "Selected": "{0} Selected",
+            "AnyOf": "Any of {0}",
+            "All": "All",
+            "SongCount": "{0} SONGS",
+            "Genres": "Genres",
+            "Subgenres": "Subgenres",
+            "Decades": "Decades",
+            "VocalParts": {
+                "Name": "Number of Vocal Parts",
+                "Solo": "Solo",
+                "Duet": "2-Part Harmony",
+                "Trio": "3-Part Harmony"
+            },
+            "Sources": "Song Sources",
+            "Charters": "Charters",
+            "Difficulties": {
+                "Name": "Difficulties",
+                "WarmUp": "Warm Up",
+                "Apprentice": "Apprentice",
+                "Solid": "Solid",
+                "Moderate": "Moderate",
+                "Challenging": "Challenging",
+                "Nightmare": "Nightmare",
+                "Impossible": "Impossible",
+                "Unknown": "Unknown",
+                "NoPart": "No Part"
+            },
+            "Length": {
+                "Name": "Song Lengths",
+                "Short": "Short (Under 3 Min)",
+                "Medium": "Medium (3-5 Min)",
+                "Long": "Long (5-7 Min)",
+                "Epic": "Epic (Over 7 Min)"
+            },
+            "Playlists": "Playlists"
         }
     },
     "Gameplay": {
@@ -750,7 +918,9 @@
             "AdvancedDMXSettings": "Impostazioni sACN e DMX Avanzate",
             "Experimental": "Sperimentali",
             "HUD": "HUD",
-            "Gameplay": "Gameplay"
+            "Gameplay": "Gameplay",
+            "OutputConfiguration": "Output Configuration",
+            "Accessibility": "Accessibility"
         },
         "Button": {
             "CopyCurrentSongJsonFilePath": "Copia il Percorso Del File JSON del Brano Corrente\",",
@@ -917,6 +1087,10 @@
                 "Name": "Mostra Contatore FPS",
                 "Description": "Shows the framerate counter on the Status Bar."
             },
+            "FontScaling": {
+                "Name": "Font Scaling",
+                "Description": "Scales the minimum font size to be more visible"
+            },
             "FullscreenMode": {
                 "Name": "Modalità a Schermo Intero",
                 "Description": "Cambia la modalità a schermo intero.",
@@ -925,6 +1099,15 @@
                     "FullScreenWindow": "Finestra Senza Bordi",
                     "MaximizedWindow": "Stelle",
                     "Windowed": "A Finestra"
+                }
+            },
+            "Genrelizer": {
+                "Name": "Standardize Genre Metadata",
+                "Description": "Categorizes genre metadata into standard sets of genres, using data from the Genrelizer GitHub repository. <color=white>Rescan required if changed!</color>",
+                "Dropdown": {
+                    "Genrelize": "Full",
+                    "Overgenrelize": "Simplified",
+                    "Off": "None"
                 }
             },
             "GraphicalProgressOnScoreBox": {
@@ -944,6 +1127,10 @@
                     "Score": "Punteggio",
                     "Stars": "Stelle"
                 }
+            },
+            "ShowPercentDecimals": {
+                "Name": "Show Percent Decimals",
+                "Description": "Shows one decimal place for accuracy percentages in the Music Library and Score Screen."
             },
             "HighScoreHistory": {
                 "Name": "High Score History",
@@ -998,6 +1185,36 @@
                 "PauseName": "Generale",
                 "Description": "Regola il volume generale del brano."
             },
+            "MaxSongRating": {
+                "Name": "Maximum Song Rating",
+                "Description": "Hide any song with a rating higher than the specified value. Note that this is a best-effort filter that does not apply to the Playlist Manager. Custom songs may not be rated correctly.",
+                "Dropdown": {
+                    "Family_Friendly": "Family Friendly",
+                    "Supervision_Recommended": "Supervision Recommended",
+                    "Mature": "Mature",
+                    "Sensitive_Content": "Sensitive Content",
+                    "None": "None"
+                }
+            },
+            "MetronomeVolume": {
+                "Name": "Metronome Volume",
+                "PauseName": "Metronome",
+                "Description": "Adjusts the volume of the metronome."
+            },
+            "MetronomeSound": {
+                "Name": "Metronome Sound",
+                "Description": "The sample to use for metronome clicks.",
+                "Dropdown": {
+                    "Castanet": "Castanet",
+                    "Clap": "Clap",
+                    "None": "None",
+                    "Party": "Party",
+                    "Quartz": "Quartz",
+                    "Sine": "Sine",
+                    "Square": "Square",
+                    "Trashcan": "Trashcan"
+                }
+            },
             "MinimumLogLevel": {
                 "Name": "Livello Di Registro Minimo",
                 "Description": "Controlla quante informazioni vengono scritte nei file di registro.",
@@ -1043,6 +1260,35 @@
                     "Sparse": "50, 100, 250, 500, 750, ..."
                 }
             },
+            "OutputChannelDefault": {
+                "Name": "Default Channel(s)",
+                "Description": "The default output channel(s) to use for instruments and sounds."
+            },
+            "OutputChannelDrumSfx": {
+                "Name": "Drum SFX",
+                "Description": "The output channel(s) to use for drum sound effects."
+            },
+            "OutputChannelMetronome": {
+                "Name": "Metronome",
+                "Description": "The output channel(s) to use for metronome clicks."
+            },
+            "OutputChannelSfx": {
+                "Name": "SFX",
+                "Description": "The output channel(s) to use for other sound effects."
+            },
+            "OutputChannelVox": {
+                "Name": "Vox Samples",
+                "Description": "The output channel(s) to use for score screen sound effects."
+            },
+            "OutputChannels": {
+                "Default": "Use Default Channel(s)",
+                "Mono": "{0}",
+                "Stereo": "{0} & {1}"
+            },
+            "OutputDevice": {
+                "Name": "Output Device",
+                "Description": "The interface to use when playing sounds."
+            },
             "PlayAShowTimeout": {
                 "Name": "Show Selection Timeout",
                 "Description": "The amount of time to wait for votes before picking a song or refreshing the categories."
@@ -1068,6 +1314,10 @@
                 "Name": "Volume Chitarra Ritmica",
                 "PauseName": "Chitarra Ritmica",
                 "Description": "Regola il volume della traccia della chitarra ritmica (disponibile solo per brani in multitraccia). In alcuni brani, questa impostazione può anche regolare il volume della traccia del basso."
+            },
+            "SaveScoresWithBots": {
+                "Name": "Save Scores with Bots",
+                "Description": "Allows score saving when playing with bots. Only human scores are recorded. Bot scores are excluded."
             },
             "SfxVolume": {
                 "Name": "Volume Effetti Sonori",
@@ -1193,6 +1443,16 @@
                 "PauseName": "Video Calibration (ms)",
                 "Description": "La calibrazione del video è in millisecondi. Usa il calibratore per calibrare automaticamente. Questo tiene conto dei ritardi tra l'elaborazione del gioco e il frame effettivamente visualizzato."
             },
+            "AutoCalibrateAudio": {
+                "Name": "Auto Calibrate Audio",
+                "PauseName": "Auto Calibrate Audio",
+                "Description": "Automatically adjusts calibration during gameplay based on your input timing."
+            },
+            "AutoCalibrateVideo": {
+                "Name": "Auto Calibrate Video",
+                "PauseName": "Auto Calibrate Video",
+                "Description": "Placeholder setting. Currently has no effect."
+            },
             "VocalMonitoring": {
                 "Name": "Volume Monitoraggio della Voce",
                 "PauseName": "Monitoraggio",
@@ -1279,6 +1539,14 @@
             "DMXKeysChannel": {
                 "Name": "Tastiera DMX",
                 "Description": "Questo canale viene impostato additivamente sulle note della tastiera attuali: Verde (2), Rosso (4), Giallo (8), Blu (16), Arancione (32)."
+            },
+            "DMXTargetFPS": {
+                "Name": "DMX Target FPS",
+                "Description": "How often DMX lighting updates are sent per second. Set to 44 for best responsiveness (DMX protocol maximum). Lower values (10-20) can help with cheap or unstable USB DMX adapters that struggle at higher rates."
+            },
+            "DMXPulseDuration": {
+                "Name": "DMX Pulse Duration (MS)",
+                "Description": "How long a DMX channel stays on after receiving a trigger, in milliseconds. Increase this value if lights are not firing reliably. Set to 0 to disable pulse stretching entirely."
             },
             "EnablePlaybackBuffer": {
                 "Name": "Usa Buffer di Riproduzione Audio",
@@ -1371,6 +1639,10 @@
             "EnableNormalization": {
                 "Name": "Normalize Audio",
                 "Description": "If enabled, normalizes audio so that all songs are approximately the same volume.  Increases memory and performance requirements."
+            },
+            "CustomVocalsCharacter": {
+                "Name": "Custom Vocals Character",
+                "Description": "Select a custom vocals character to use in venues that support characters."
             }
         },
         "PresetType": {
@@ -1735,6 +2007,13 @@
                         "ProKeys": "Keys"
                     }
                 },
+                "DefaultEngines": {
+                    "DefaultEngine": "Default Engine",
+                    "CasualEngine": "Casual Engine",
+                    "PrecisionEngine": "Precision Engine",
+                    "SoloTapsEngine": "Solo Taps Engine",
+                    "CustomEnginePreset": "Custom Engine Preset"
+                },
                 "AntiGhosting": {
                     "Name": "Anti-Ghosting",
                     "Description": "Upon ghosting (or fretting a note that is not present) the player will drop their combo (guitar only)."
@@ -1742,6 +2021,10 @@
                 "FrontToBackRatio": {
                     "Name": "Hit Window Ratio",
                     "Description": "The hit window's front to back ratio. \"0\" will bring the hit window fully backwards, \"1\" will keep it in the center, and \"2\" will move it to the front."
+                },
+                "TremoloFrontEndPercent": {
+                    "Name": "Tremolo Hit Window",
+                    "Description": "This determines how many notes can be hit with a single input during a tremolo or trill phrase. Calculated as a percentage of the current hit window frontend."
                 },
                 "HitPercentE": {
                     "Name": "Hit Percent (Easy)",
@@ -1838,6 +2121,10 @@
                 "NoStarPowerOverlap": {
                     "Name": "Nessuna Sovrapposizione Star Power",
                     "Description": "Disabilita il guadagno di più Star Power mentre Star Power è già attivo."
+                },
+                "EnableLanes": {
+                    "Name": "Enable Trill/Tremolo Lanes",
+                    "Description": "If enabled, the game honor charted trill/tremolo lanes."
                 }
             },
             "HighwayPreset": {
