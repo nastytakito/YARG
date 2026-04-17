@@ -123,13 +123,14 @@ namespace YARG.Menu.MusicLibrary
             _needsReload = true;
         }
 
-
         protected override void Awake()
         {
             base.Awake();
 
             // Initialize sidebar
             _sidebar.Initialize(this, _searchField);
+
+            StartWebServer();
 
             // Fill in sort information
             UpdateSortInformationHeader();
@@ -142,7 +143,7 @@ namespace YARG.Menu.MusicLibrary
             // Hack to ensure that crowd samples are stopped no matter what
             GlobalAudioHandler.StopAllSfxChannels();
 
-            // Set navigation scheme
+            // Set navigation schemee
             SetNavigationScheme();
 
             // Restore search
@@ -760,6 +761,7 @@ namespace YARG.Menu.MusicLibrary
             _previewContext?.Dispose();
             _reloadState = MusicLibraryReloadState.Partial;
             StemSettings.ApplySettings = true;
+            StopWebServer();
         }
 
         public void Back()
