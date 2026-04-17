@@ -118,30 +118,8 @@ namespace YARG.Menu.MusicLibrary
                 Debug.Log(context.Request.RawUrl);
                 if (method == "POST" && path.StartsWith("/api/songsList/select"))
                 {
-                    response.AddHeader("Access-Control-Allow-Origin", "*");
                     var hash = path.Replace("/api/songsList/select/","");
-                    if (!string.IsNullOrEmpty(hash))
-                    {
-                        if (SongContainer.SongsByHash.TryGetValue(HashWrapper.FromString(hash), out var songList))
-                        {
-                            var song = songList.Count > 0 ? songList[0] : null;
-                            if (song != null)
-                            {
-                                Debug.Log("Switching to a song requested from webserver: " + song.Name);
-
-                                // All of this is safe because we're on Unity main thread
-                                _currentSong = song;
-                                UpdateSearch(true);
-                                OnSelectedIndexChanged();
-
-                                bool setListNotEmpty = ShowPlaylist.Count > 0;
-                                if (setListNotEmpty)
-                                {
-                                    AddToPlaylist();
-                                }
-                            }
-                        }
-                    }
+                    HandleSelectSong(request, response, hash);
                 }
                 else if (method == "GET" && path == "/api/songsList")
                 {
@@ -210,6 +188,29 @@ namespace YARG.Menu.MusicLibrary
 
         }
 
+        private void HandleSelectSong(HttpListenerRequest request, HttpListenerResponse response, string songHash)
+        {
+            response.AddHeader("Access-Control-Allow-Origin", "*");
+            if (!string.IsNullOrEmpty(songHash))
+            {
+                if (SongContainer.SongsByHash.TryGetValue(HashWrapper.FromString(songHash), out var songList))
+                {
+                    var song = songList.Count > 0 ? songList[0] : null;
+                    if (song != null)
+                    {
+                        Debug.Log("Switching to a song requested from webserver: " + song.Name);
+
+                        var setSuccessful = SetIndexTo(i => i is SongViewType view && view.SongEntry == song);
+
+                        bool setListNotEmpty = ShowPlaylist.Count > 0;
+                        if (setListNotEmpty && setSuccessful)
+                        {
+                            AddToPlaylist();
+                        }
+                    }
+                }
+            }
+        }
 
         private void HandleGetSongs(HttpListenerRequest request, HttpListenerResponse response)
         {
